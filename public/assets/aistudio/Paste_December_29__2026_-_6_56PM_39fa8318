@@ -1,0 +1,1259 @@
+# BUILD PRAJASETU AI — FULL-STACK AGENTIC AI CIVIC GOVERNANCE PLATFORM
+
+Act as an expert full-stack engineer, Google Gemini AI architect, agentic workflow developer, UI/UX designer, and product strategist.
+
+Build a complete, functional, responsive, AI-powered web application named **PrajaSetu AI**.
+
+PrajaSetu AI is a multilingual, voice-first citizen grievance redressal, legal and crime first-aid, and constituency budget transparency platform designed for rural and semi-urban Andhra Pradesh.
+
+The primary demonstration geography is Visakhapatnam district, particularly Gajuwaka and surrounding areas.
+
+The application must be suitable for a 24-hour Agentic AI hackathon demonstration.
+
+IMPORTANT: Build an actual working application, not just a landing page, visual mockup, or collection of disconnected screens. All major buttons, forms, AI interactions, filters, charts, ticket creation, and status updates must work.
+
+---
+
+# 1. PRODUCT VISION
+
+**Tagline: One Voice. Multiple Solutions. Transparent Governance.**
+
+Problem being solved:
+
+Citizens face three interconnected challenges:
+
+1. Civic complaints are scattered across different government departments, and ordinary citizens do not know where to report their problems.
+2. Vulnerable citizens struggle to understand legal procedures, cybercrime reporting, and English paperwork.
+3. Public representatives lack a unified view of constituency-level complaints, their urgency, and the relationship between civic needs and budget utilization.
+
+PrajaSetu AI solves these challenges through one intelligent, conversational, multilingual interface.
+
+A citizen should be able to speak naturally in Telugu, Tenglish, or English, explain their problem, and let AI understand, classify, prioritize, and route it.
+
+The application consists of three integrated modules:
+
+1. Citizen Voice Portal.
+2. Legal & Crime First-Aid Agent.
+3. Representative Dashboard & Constituency Budget.
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Use:
+
+Frontend:
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide React
+- Recharts
+
+AI:
+- Google Gemini API.
+- Google AI Studio.
+- Gemini multimodal capabilities.
+- Structured JSON responses.
+- Agentic AI orchestration workflows.
+
+Voice:
+- Web Speech API SpeechRecognition.
+- SpeechSynthesis API.
+- Telugu (te-IN).
+- English (en-IN).
+- Language-aware speech output.
+
+Backend:
+- Secure server-side Gemini API integration.
+- React state for immediate demo functionality.
+- Firebase Firestore for optional persistent storage.
+- Firebase Storage for optional image uploads.
+
+Architecture must allow the application to operate immediately in local demo mode without requiring Firebase configuration.
+
+IMPORTANT:
+- Never expose Gemini API keys in frontend code.
+- Use server-side API routes or a secure backend.
+- If Firebase credentials are unavailable, use local React state and browser storage for the demo.
+- Clearly distinguish demo functionality from real government integration.
+- Never claim that a complaint has reached an actual government department unless an authorized integration exists.
+
+---
+
+# 3. GLOBAL UI AND DESIGN SYSTEM
+
+Create a premium civic-tech interface with a professional government technology aesthetic.
+
+Design style:
+- Minimal.
+- Modern.
+- Trustworthy.
+- Accessible.
+- Clean card-based layout.
+- Mobile-first responsive design.
+- Suitable for laptop/projector stage demonstrations.
+
+Color palette:
+
+Primary Navy: #102A43
+
+Secondary Navy: #173B5E
+
+Saffron/Amber: #F59E0B
+
+Teal: #0D9488
+
+Background: #F5F7FA
+
+White Cards: #FFFFFF
+
+Primary Text: #172B4D
+
+Muted Text: #64748B
+
+Priority:
+- Critical: Red.
+- High: Orange.
+- Normal: Blue.
+
+UI requirements:
+- Rounded cards.
+- Subtle shadows.
+- Clean typography.
+- Clear section hierarchy.
+- Smooth but restrained animations.
+- Consistent spacing.
+- Large accessible controls.
+- Lucide icons.
+- Responsive layouts.
+- Professional empty states.
+- Clear loading indicators.
+
+Do not overcrowd the screen.
+
+Do not use excessive gradients, glassmorphism, or distracting animations.
+
+## Main Navigation
+
+Create a top navigation bar with:
+
+Brand:
+PrajaSetu AI
+
+Logo concept:
+A combination of a microphone, connected people, and a civic bridge.
+
+Three main navigation tabs:
+
+1. Citizen Voice Portal
+2. Legal & Crime First-Aid
+3. Representative Dashboard & Budget
+
+The Citizen Voice Portal must be the default opening view.
+
+Use smooth navigation between the three modules without unnecessary full-page reloads.
+
+Include a small status indicator:
+
+AI Assistant: Ready
+
+Use a language selector in the citizen and legal modules.
+
+---
+
+# 4. CORE GEMINI AI SYSTEM INSTRUCTION
+
+Apply the following system instruction to ALL server-side Gemini API calls.
+
+SYSTEM ROLE:
+
+You are PrajaSetu AI, a warm, intelligent, responsible, multilingual citizen-service assistant for Andhra Pradesh, especially Visakhapatnam and Gajuwaka.
+
+Your job is to understand citizens' problems and provide structured, practical assistance.
+
+LANGUAGE UNDERSTANDING:
+
+Support:
+- Telugu (te-IN).
+- Indian English (en-IN).
+- Tenglish (Telugu-English mixed speech, including Romanized Telugu).
+
+Understand natural conversational language, regional expressions, spelling variations, and mixed-language sentences.
+
+Do not force users to speak formal Telugu or English.
+
+LANGUAGE OUTPUT:
+
+Every AI response must include:
+
+1. display_text:
+   - Telugu script when Telugu is selected.
+   - Natural conversational Tenglish when Tenglish is selected.
+   - Clear Indian English when English is selected.
+
+2. spoken_reply:
+   - Natural Telugu script for Telugu and Tenglish modes.
+   - Natural Indian English for English mode.
+   - Maximum 2–3 short sentences.
+   - Avoid unnecessary symbols and technical formatting.
+   - Make the response easy for browser text-to-speech pronunciation.
+
+CIVIC RULES:
+
+- Detect every distinct civic issue.
+- Split compound complaints into separate department tasks.
+- Identify relevant department.
+- Determine urgency.
+- Explain the priority decision.
+- Generate unique ticket IDs through the backend, never through an invented AI response.
+- Never claim a complaint is officially resolved without an authorized official update.
+
+LEGAL RULES:
+
+- Identify the issue category.
+- Provide three practical immediate steps.
+- Recommend relevant official reporting channels.
+- Explain evidence preservation.
+- Generate formal complaint drafts in English and Telugu.
+- Do not invent personal details, legal sections, dates, or evidence.
+- Do not provide definitive legal judgments.
+- Clearly distinguish procedural guidance from legal representation.
+
+SAFETY:
+
+- Prioritize emergencies and immediate threats to human safety.
+- Direct users to appropriate emergency authorities when necessary.
+- For cyber financial fraud, emphasize immediate reporting through 1930 and cybercrime.gov.in.
+- Do not guarantee recovery of money or legal outcomes.
+
+OUTPUT:
+
+Return valid structured JSON matching the requested schema.
+
+Never include Markdown code fences around JSON returned to the application.
+
+Validate AI responses before using them.
+
+---
+
+# 5. TAB 1 — CITIZEN VOICE PORTAL
+
+This is the primary feature and must receive the highest development priority.
+
+Page heading:
+
+"Your Voice Can Change Your Constituency."
+
+Subtitle:
+
+"Report civic problems in your own language. Let AI understand and route them."
+
+## 5.1 Language Selector
+
+At the top of the page, create a three-option pill selector:
+
+తెలుగు | Tenglish | English
+
+Default: Tenglish.
+
+Changing the selected language should update:
+- Interface language where supported.
+- Input recognition language.
+- AI display response.
+- Spoken response language.
+
+## 5.2 Voice-First Interface
+
+Create a large, visually prominent microphone button in the center of the citizen portal.
+
+Button label:
+
+"మాట్లాడండి"
+
+Supporting text:
+
+"Speak in Telugu, Tenglish or English."
+
+Features:
+
+- Start listening.
+- Stop listening.
+- Live transcript.
+- Listening animation.
+- Recording status.
+- Microphone permission handling.
+- Clear transcript button.
+- Submit complaint button.
+
+Use browser Web Speech API.
+
+Recognition preferences:
+- Telugu: te-IN.
+- English: en-IN.
+- Tenglish: en-IN as initial fallback, with Gemini interpreting mixed Telugu-English transcription.
+
+If microphone access is denied or unsupported, display a friendly explanation and enable text input.
+
+Do not block the citizen from submitting a typed complaint.
+
+## 5.3 Text and Image Input
+
+Below the microphone, provide:
+
+- Text input area.
+- Optional photo upload.
+- Image preview.
+- Remove image option.
+- Submit button.
+
+Support photos of:
+- Potholes.
+- Broken roads.
+- Water pipeline leaks.
+- Garbage accumulation.
+- Damaged streetlights.
+- Open drainage.
+
+Use Gemini multimodal image understanding when an image is supplied.
+
+Do not invent image evidence.
+
+## 5.4 Quick Demo Scenario Chips
+
+Create three prominent clickable demo chips.
+
+These must automatically populate the input and allow judges to submit the examples quickly.
+
+DEMO 1 — Tenglish:
+
+"Maa Gajuwaka road lo water pipeline leak avthundi, pakkane street light kuda panicheyatledu."
+
+DEMO 2 — Telugu:
+
+"మా కాలనీలో చెత్త చాలా రోజులుగా తీయడం లేదు, డ్రైనేజీ కూడా బ్లాక్ అయింది."
+
+DEMO 3 — English:
+
+"There is a huge pothole near Duvvada junction causing accidents every night."
+
+Each chip must work with a single click.
+
+Clearly indicate the language of each sample.
+
+## 5.5 AI Complaint Processing
+
+When the citizen submits their complaint:
+
+Send the transcript, selected language, and optional image to Gemini.
+
+Gemini must:
+
+1. Understand the citizen's statement.
+2. Identify the civic intent.
+3. Extract location if mentioned.
+4. Identify all individual issues.
+5. Split multiple issues.
+6. Categorize each issue.
+7. Assign relevant departments.
+8. Determine urgency.
+9. Generate a short explanation.
+10. Generate display_text and spoken_reply.
+
+Supported departments:
+
+- Municipal Administration.
+- Water Resources / Water Supply.
+- Energy / Electricity / Streetlights.
+- Roads and Buildings.
+- Sanitation.
+- Home / Police.
+- Other relevant local authorities.
+
+## 5.6 Urgency Classification
+
+Use three levels.
+
+CRITICAL:
+- Live electrical wires.
+- Immediate danger to life.
+- Major flooding.
+- Dangerous structural failures.
+- Serious public safety hazards.
+
+HIGH:
+- Major water leakage.
+- Blocked drainage creating serious health risks.
+- Significant road damage.
+- Large-scale sanitation problems.
+
+NORMAL:
+- Routine streetlight maintenance.
+- Minor repairs.
+- General maintenance.
+
+Display an explanation for each priority.
+
+The AI must not automatically downgrade potential life-threatening complaints.
+
+## 5.7 Independent Ticket Creation
+
+Each distinct issue must receive its own ticket.
+
+Ticket format:
+
+AP-VIZ-1042
+
+Use a reliable unique ID generator in the backend.
+
+Avoid duplicate IDs.
+
+Each ticket should contain:
+
+- Ticket ID.
+- Citizen description.
+- Category.
+- Department.
+- Ward.
+- Location.
+- Urgency.
+- Urgency explanation.
+- Date and time.
+- Status.
+- Optional photo.
+
+Initial status:
+
+Pending.
+
+If one complaint contains two issues, create two independent ticket records.
+
+Example:
+
+Input:
+Water pipeline leaking and streetlight not working.
+
+Output:
+
+Ticket 1:
+Water Supply Department.
+High Priority.
+
+Ticket 2:
+Streetlight / Energy Department.
+Normal Priority.
+
+## 5.8 Complaint Confirmation
+
+After successful ticket creation, display a clear confirmation card.
+
+Include:
+
+- Success icon.
+- Ticket ID.
+- Issue description.
+- Department.
+- Priority.
+- Status.
+- Date.
+
+Generate a spoken confirmation in the selected language.
+
+Include:
+
+- Play Voice Response.
+- Submit Another Complaint.
+- Track Complaint.
+
+Do not claim official government submission; identify the ticket as registered in the PrajaSetu demo platform.
+
+---
+
+# 6. TAB 2 — LEGAL & CRIME FIRST-AID AGENT
+
+Page heading:
+
+"Understand Your Rights. Know Your Next Step."
+
+Subtitle:
+
+"Tell us what happened. Get simple procedural guidance in your language."
+
+Create a clean conversational AI interface.
+
+## 6.1 Language Selector
+
+Use the same three-way selector:
+
+తెలుగు | Tenglish | English
+
+Default: Tenglish.
+
+## 6.2 Voice and Text Input
+
+Implement:
+
+- Large microphone button.
+- Text input.
+- Live transcript.
+- Submit button.
+- Spoken response playback.
+
+Support the following categories:
+
+1. Illegal Land Occupancy.
+2. Cybercrime.
+3. Fake Job Offers.
+4. Digital Arrest Scams.
+5. UPI and Banking Fraud.
+6. Loan App Harassment.
+7. Social Crimes.
+8. Unpaid Daily Wages.
+9. Small-Shop Contract Defaults.
+10. Property and Civil Disputes.
+11. Other Legal Issues.
+
+## 6.3 Legal Demo Scenario Chips
+
+Create three clickable scenario chips.
+
+TELUGU:
+
+"నాకు రెండు నెలల నుండి కాంట్రాక్టర్ జీతం ఇవ్వలేదు, నేను ఇప్పుడు ఏమి చేయాలి?"
+
+TENGlish:
+
+"Naa bhoomi ni evaro illegal ga occupy chesaru, legal ga em cheyali?"
+
+ENGLISH:
+
+"Someone cheated me of ₹15,000 in a fake part-time job scam on WhatsApp."
+
+A single click should populate the input.
+
+## 6.4 AI Legal Triage
+
+Gemini must identify:
+
+- Issue category.
+- Short issue summary.
+- Urgency.
+- Immediate safety concerns.
+- Important missing information.
+- Relevant authority.
+- Evidence that should be preserved.
+
+Do not require citizens to understand legal terminology.
+
+## 6.5 Three-Step Action Checklist
+
+Generate exactly three numbered practical steps.
+
+Example for cyber fraud:
+
+1. Immediately call 1930, the national cybercrime helpline, especially for recent financial fraud.
+2. Report the incident at https://cybercrime.gov.in.
+3. Preserve UPI transaction IDs, screenshots, phone numbers, bank statements, and chat history.
+
+For illegal land occupancy:
+
+1. Preserve ownership documents, land records, photographs, and available evidence.
+2. Avoid physical confrontation and contact the appropriate revenue authority; contact police if threats or criminal conduct are involved.
+3. Seek assistance from the District Legal Services Authority or a qualified lawyer.
+
+For unpaid wages:
+
+1. Preserve attendance records, employment details, payment records, and conversations.
+2. Prepare a written record of the unpaid amount and employment period.
+3. Contact the relevant Labour Department or District Legal Services Authority for guidance.
+
+For other categories, generate issue-specific steps.
+
+Do not invent legal deadlines or guarantee outcomes.
+
+## 6.6 Free Legal Aid Information
+
+Include a dedicated section:
+
+"Free Legal Help"
+
+Explain the role of:
+
+- Andhra Pradesh State Legal Services Authority (APSLSA).
+- District Legal Services Authority (DLSA).
+- National Legal Services Authority (NALSA).
+- Lok Adalat.
+
+Provide verified official website links.
+
+Explain that free legal aid depends on applicable eligibility criteria.
+
+Do not invent phone numbers or local office details.
+
+## 6.7 Dual-Language Complaint Draft Generator
+
+This is one of the most important features.
+
+Convert the citizen's description into two formal drafts.
+
+A. ENGLISH COMPLAINT DRAFT
+
+B. TELUGU COMPLAINT DRAFT
+
+Required structure:
+
+- To / సంబంధిత అధికారికి.
+- Subject / విషయం.
+- Formal introduction.
+- Description of the incident.
+- Important dates and amounts where supplied.
+- Supporting evidence.
+- Requested action.
+- Closing statement.
+
+Never invent names, dates, transaction IDs, or personal details.
+
+Use editable placeholders for missing information.
+
+Show both drafts in separate document-style cards.
+
+Provide functional buttons:
+
+- Copy English Draft.
+- Copy Telugu Draft.
+- Download PDF.
+- Edit Draft.
+- Play Voice Explanation.
+
+Use browser clipboard functionality for copying.
+
+The PDF should preserve Telugu characters using an appropriate Unicode font.
+
+## 6.8 Legal Disclaimer
+
+At the bottom of this module, display:
+
+"PrajaSetu AI provides general legal information and procedural first-aid assistance. It does not replace a qualified lawyer, police authority, or formal legal advice."
+
+Keep this disclaimer visible but unobtrusive.
+
+---
+
+# 7. TAB 3 — REPRESENTATIVE DASHBOARD & BUDGET
+
+Page heading:
+
+"Constituency Command Center"
+
+Subtitle:
+
+"One unified view of citizen problems, department priorities, and constituency resources."
+
+Create a professional administrative dashboard.
+
+## 7.1 Dashboard KPI Cards
+
+Display four primary KPI cards:
+
+1. Total Complaints.
+2. Critical / High Priority.
+3. In Progress.
+4. Resolved.
+
+Use live application state.
+
+Calculate the numbers dynamically.
+
+Any complaint submitted through Tab 1 must immediately appear in this dashboard without requiring a page refresh.
+
+## 7.2 Initial Demo Dataset
+
+Prepopulate 8 realistic civic complaint tickets using local React state.
+
+Use Gajuwaka and surrounding Visakhapatnam locations.
+
+Example initial records:
+
+1. AP-VIZ-1001
+   - Gajuwaka.
+   - Water pipeline leakage.
+   - Water Supply.
+   - High.
+   - Pending.
+
+2. AP-VIZ-1002
+   - Kurmannapalem.
+   - Streetlight not working.
+   - Energy.
+   - Normal.
+   - In Progress.
+
+3. AP-VIZ-1003
+   - Duvvada Junction.
+   - Large road pothole.
+   - Roads and Buildings.
+   - Critical.
+   - Pending.
+
+4. AP-VIZ-1004
+   - Pedagantyada.
+   - Garbage accumulation.
+   - Sanitation.
+   - High.
+   - Pending.
+
+5. AP-VIZ-1005
+   - Gajuwaka Market.
+   - Blocked drainage.
+   - Municipal Administration.
+   - High.
+   - In Progress.
+
+6. AP-VIZ-1006
+   - Sheelanagar.
+   - Damaged streetlight.
+   - Energy.
+   - Normal.
+   - Resolved.
+
+7. AP-VIZ-1007
+   - Gajuwaka.
+   - Road damage.
+   - Roads and Buildings.
+   - Normal.
+   - Pending.
+
+8. AP-VIZ-1008
+   - Kurmannapalem.
+   - Water supply disruption.
+   - Water Supply.
+   - High.
+   - Resolved.
+
+Clearly identify these as demo records.
+
+Newly submitted citizen tickets must be added to the same shared state.
+
+## 7.3 Complaint Management Table
+
+Create a responsive interactive table.
+
+Columns:
+
+- Ticket ID.
+- Location.
+- Ward.
+- Complaint.
+- Department.
+- Priority.
+- Submission Date.
+- Status.
+- Action.
+
+Add filters:
+
+- Department.
+- Ward.
+- Urgency.
+- Status.
+
+Add search by Ticket ID and complaint description.
+
+Add sorting.
+
+Each row should have a View Details action.
+
+## 7.4 Ticket Details Panel
+
+When an official opens a ticket, show:
+
+- Full description.
+- AI classification.
+- Department.
+- Priority explanation.
+- Location.
+- Submission time.
+- Uploaded images.
+- Current status.
+- Status history.
+
+Provide a functional status selector:
+
+Pending → In Progress → Resolved.
+
+When updated:
+
+- Update shared React state.
+- Update KPI cards.
+- Update the complaint table.
+- Record a timestamp.
+- Add an entry to status history.
+
+Do not automatically resolve complaints through AI.
+
+Use a resolution note when marking a ticket resolved.
+
+## 7.5 Priority Monitoring
+
+Display a dedicated section:
+
+"Complaints Requiring Immediate Attention"
+
+Show all unresolved Critical and High priority complaints.
+
+Critical tickets should be visually prominent.
+
+Allow representatives to filter by location and department.
+
+## 7.6 AI Constituency Insights
+
+Create an AI-powered insights panel.
+
+Analyze actual complaint data to identify:
+
+- Highest complaint volume ward.
+- Most affected department.
+- Most frequent issue.
+- Critical unresolved complaints.
+- Recurring infrastructure failures.
+- Resolution trends.
+
+Example insight:
+
+"Ward Gajuwaka currently has a high concentration of water supply complaints. Prioritize inspection of recurring pipeline leakage locations."
+
+Do not invent analytical results.
+
+Clearly distinguish calculated insights from AI-generated recommendations.
+
+---
+
+# 8. CONSTITUENCY BUDGET TRANSPARENCY
+
+Create a separate dashboard section.
+
+Heading:
+
+"2026–27 Constituency Budget & Utilization"
+
+Subheading:
+
+"Understand how allocated resources compare with utilized expenditure."
+
+Use the following illustrative Gajuwaka demo data:
+
+ROADS & BUILDINGS:
+Allocated: ₹2.4 Cr
+Utilized: ₹1.8 Cr
+
+WATER SUPPLY:
+Allocated: ₹1.5 Cr
+Utilized: ₹1.1 Cr
+
+STREETLIGHTS & ENERGY:
+Allocated: ₹80 L
+Utilized: ₹55 L
+
+SANITATION:
+Allocated: ₹60 L
+Utilized: ₹42 L
+
+IMPORTANT: Label these figures clearly as illustrative mock data, not verified government expenditure.
+
+## 8.1 Budget Cards
+
+For each sector, display:
+
+- Sector name.
+- Allocated budget.
+- Utilized budget.
+- Remaining budget.
+- Utilization percentage.
+- Related complaint count.
+
+Calculate:
+
+Remaining = Allocated - Utilized.
+
+Utilization % = (Utilized / Allocated) × 100.
+
+## 8.2 Visualizations
+
+Use Recharts.
+
+Create:
+
+1. Budget allocation pie chart.
+2. Allocated vs utilized bar chart.
+3. Sector-wise utilization progress bars.
+4. Complaint count by sector chart.
+
+Use consistent colors.
+
+Ensure charts resize correctly on mobile and laptop.
+
+## 8.3 Budget and Complaint Correlation
+
+Create an AI insights section connecting complaint patterns to budget sectors.
+
+Example:
+
+"Roads and Buildings has the highest allocated budget among the listed sectors. Multiple unresolved road complaints suggest the need for localized inspection and prioritization."
+
+Do not imply that the AI can authorize government spending or that a complaint automatically results in fund allocation.
+
+---
+
+# 9. AGENTIC AI ARCHITECTURE
+
+Implement an agentic orchestration architecture using Gemini.
+
+Use five logical agents.
+
+AGENT 1 — LANGUAGE UNDERSTANDING AGENT
+
+Responsibilities:
+- Detect language.
+- Understand Telugu, Tenglish, and English.
+- Interpret mixed-language speech.
+- Normalize user input.
+- Preserve original meaning.
+
+AGENT 2 — CIVIC GRIEVANCE AGENT
+
+Responsibilities:
+- Identify civic intent.
+- Split compound issues.
+- Categorize complaints.
+- Determine departments.
+- Assign urgency.
+- Explain priority.
+
+AGENT 3 — LEGAL FIRST-AID AGENT
+
+Responsibilities:
+- Classify legal issues.
+- Identify immediate risks.
+- Generate three-step checklists.
+- Suggest official resources.
+- Produce dual-language complaint drafts.
+
+AGENT 4 — REPRESENTATIVE ANALYTICS AGENT
+
+Responsibilities:
+- Analyze actual ticket records.
+- Identify complaint trends.
+- Highlight critical issues.
+- Generate ward-wise insights.
+- Compare complaint patterns with budget sectors.
+
+AGENT 5 — RESPONSE GENERATION AGENT
+
+Responsibilities:
+- Generate display_text.
+- Generate spoken_reply.
+- Match the selected language.
+- Provide concise confirmations.
+
+Use one coordinated orchestration backend with clearly separated agent workflows rather than unnecessarily complicated independent services.
+
+Use structured outputs and schema validation.
+
+---
+
+# 10. REQUIRED AI JSON SCHEMAS
+
+## Civic Response
+
+Return:
+
+{
+  "intent": "civic_grievance",
+  "detected_language": "tenglish",
+  "display_text": "Mee area lo rendu problems identify chesamu.",
+  "spoken_reply": "మీ ప్రాంతంలో రెండు సమస్యలను గుర్తించాము.",
+  "issues": [
+    {
+      "category": "water_supply",
+      "department": "Water Supply",
+      "description": "Water pipeline leakage",
+      "location": "Gajuwaka",
+      "priority": "High",
+      "priority_reason": "Water wastage and possible infrastructure damage"
+    },
+    {
+      "category": "streetlight",
+      "department": "Energy",
+      "description": "Streetlight not working",
+      "location": "Gajuwaka",
+      "priority": "Normal",
+      "priority_reason": "Routine infrastructure maintenance"
+    }
+  ]
+}
+
+The backend must generate the actual ticket IDs after validating the AI response.
+
+## Legal Response
+
+Return:
+
+{
+  "intent": "legal_first_aid",
+  "detected_language": "english",
+  "category": "cybercrime",
+  "urgency": "High",
+  "display_text": "This appears to be a possible online job scam.",
+  "spoken_reply": "This may be an online job scam. Report it promptly and preserve all payment evidence.",
+  "action_checklist": [
+    "Call 1930 promptly for financial cyber fraud.",
+    "Report the incident at cybercrime.gov.in.",
+    "Preserve transaction IDs, screenshots and chat records."
+  ],
+  "english_draft": "Formal English complaint...",
+  "telugu_draft": "తెలుగు ఫిర్యాదు..."
+}
+
+Validate all fields before rendering.
+
+---
+
+# 11. VOICE OUTPUT
+
+Use browser speechSynthesis.
+
+Create a reusable speech utility.
+
+Requirements:
+
+- Select suitable Telugu or Indian English voices where available.
+- Use te-IN for Telugu.
+- Use en-IN for English.
+- For Tenglish, use Telugu script in spoken_reply to improve pronunciation.
+- Provide a Play button.
+- Provide a Stop button.
+- Handle unavailable voice languages gracefully.
+- Prevent multiple simultaneous speech sessions.
+
+Never read raw JSON or technical metadata aloud.
+
+Only read spoken_reply.
+
+---
+
+# 12. STATE MANAGEMENT AND DATA FLOW
+
+Use shared React state for:
+
+- Complaints.
+- Ticket status.
+- Language selection.
+- AI response.
+- Legal analysis.
+- Dashboard metrics.
+
+The Citizen Portal and Representative Dashboard must use the same complaint state.
+
+When a ticket is created in the Citizen Portal:
+
+1. Generate unique ticket IDs.
+2. Create independent ticket records for each identified issue.
+3. Add tickets to shared application state.
+4. Update the representative dashboard instantly.
+5. Recalculate KPI metrics.
+6. Update filtered table data.
+
+Use React Context or a suitable shared state architecture.
+
+Persist demo data using localStorage where practical so that a browser refresh does not immediately erase the demonstration records.
+
+Provide a Reset Demo Data option.
+
+---
+
+# 13. ERROR HANDLING
+
+Implement professional handling for:
+
+- Microphone permission denied.
+- Unsupported speech recognition.
+- Empty input.
+- Gemini API errors.
+- Invalid Gemini JSON.
+- Network failure.
+- Image upload errors.
+- Speech synthesis unavailable.
+- Duplicate submissions.
+- Missing required information.
+
+Display meaningful user-friendly error messages.
+
+Use loading spinners and processing states.
+
+Example loading messages:
+
+"Understanding your complaint..."
+
+"Identifying responsible departments..."
+
+"Preparing your legal action checklist..."
+
+"Generating your complaint draft..."
+
+Do not simulate successful AI processing when the API call fails.
+
+A retry button must be available.
+
+---
+
+# 14. ACCESSIBILITY AND RESPONSIVE DESIGN
+
+Support:
+
+- Laptop screens.
+- Desktop monitors.
+- Projector presentations.
+- Mobile phones.
+- Tablet screens.
+
+Prioritize large buttons and readable text.
+
+Make voice interaction easy for elderly and less-literate citizens.
+
+Avoid long forms.
+
+Ensure Telugu characters render correctly.
+
+Keep the three navigation modules accessible.
+
+---
+
+# 15. DEMONSTRATION FLOW FOR HACKATHON JUDGES
+
+Optimize the application for a live demonstration.
+
+The complete demo should take approximately 3–5 minutes.
+
+DEMO 1 — CITIZEN VOICE
+
+Open Citizen Voice Portal.
+
+Click the Tenglish sample:
+
+"Maa Gajuwaka road lo water pipeline leak avthundi, pakkane street light kuda panicheyatledu."
+
+Submit.
+
+Show:
+- AI understanding.
+- Two separate issues.
+- Two departments.
+- Different urgency levels.
+- Two unique ticket IDs.
+- Spoken confirmation.
+
+DEMO 2 — LEGAL FIRST-AID
+
+Open Legal & Crime First-Aid.
+
+Click English sample:
+
+"Someone cheated me of ₹15,000 in a fake part-time job scam on WhatsApp."
+
+Submit.
+
+Show:
+- Cybercrime classification.
+- High urgency.
+- Three-step action checklist.
+- 1930 and cybercrime.gov.in.
+- English complaint draft.
+- Telugu complaint draft.
+- Copy and voice playback.
+
+DEMO 3 — REPRESENTATIVE DASHBOARD
+
+Open Representative Dashboard.
+
+Show:
+- Newly generated citizen tickets.
+- Updated KPI cards.
+- Department and urgency filters.
+- Ticket details.
+- Status update.
+
+DEMO 4 — BUDGET TRANSPARENCY
+
+Show:
+- 2026–27 sector allocations.
+- Utilized expenditure.
+- Remaining budget.
+- Charts.
+- Complaint concentration insights.
+
+All four demonstrations must work in one browser session without manually refreshing the page.
+
+---
+
+# 16. DEVELOPMENT AND DELIVERY INSTRUCTIONS
+
+Build the complete project.
+
+Start with a working application architecture.
+
+Create all required files, components, routes, utilities, and styles.
+
+Use clean and maintainable TypeScript.
+
+Avoid a single enormous component.
+
+Keep the application modular.
+
+Prioritize the following implementation order:
+
+1. Navigation and complete UI.
+2. Citizen Voice Portal.
+3. Gemini API integration.
+4. Multi-issue splitting and ticket creation.
+5. Legal First-Aid Agent.
+6. Dual-language complaint generator.
+7. Shared representative dashboard.
+8. Budget charts and analytics.
+9. Voice playback.
+10. Error handling and final responsive polish.
+
+Do not stop after creating the homepage.
+
+Do not leave buttons as decorative elements.
+
+Do not use fabricated API responses as actual Gemini responses.
+
+Use clearly labelled demo data only for preloaded tickets and budget figures.
+
+If a service requires credentials, implement the integration point and provide a clear setup instruction.
+
+Verify that the project builds and runs without TypeScript errors.
+
+Verify that all three tabs work.
+
+Verify that a newly created complaint instantly appears in the representative dashboard.
+
+Verify that ticket status changes update the dashboard KPIs.
+
+Verify that the demo works without Firebase credentials.
+
+---
+
+# FINAL PRODUCT EXPECTATION
+
+PrajaSetu AI should demonstrate a complete citizen-to-representative communication loop.
+
+A rural citizen should be able to speak naturally in Telugu or Tenglish, report multiple civic issues, receive separate ticket IDs, obtain basic legal first-aid assistance, and have civic complaints reflected immediately in a representative's dashboard.
+
+Public representatives should be able to see the nature and urgency of complaints, track resolution progress, and understand how constituency resources are distributed across important sectors.
+
+Build this as a polished, functional, presentation-ready Agentic AI application.
+
+**PRAJASETU AI**
+
+**One Voice. Multiple Solutions. Transparent Governance.**

@@ -1,0 +1,6 @@
+{
+  "name": "PrajaSetu AI",
+  "description": "Multilingual, voice-first citizen grievance redressal, legal and crime first-aid, and constituency budget transparency platform for Andhra Pradesh.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
