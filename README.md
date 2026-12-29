@@ -72,7 +72,6 @@ PrajaSetu_AI/
 ### Prerequisites
 - Node.js (v20+ recommended) and npm (or Bun)
 - A Supabase project
-- A Gemini API key
 
 ### 1. Install Dependencies
 
@@ -82,19 +81,14 @@ npm install
 
 ### 2. Configure Environment Variables
 
-Copy `.env.example` to `.env` and fill in the values:
+Copy `.env.example` to `.env` and fill in your own environment configuration locally (never commit `.env` to Git):
 
 ```env
-GEMINI_API_KEY="your-gemini-api-key"
 APP_URL="http://localhost:3000"
 PORT=3000
-
-# Optional server overrides (defaults to src/supabaseClient.js)
-SUPABASE_URL="https://your-project.supabase.co"
-SUPABASE_PUBLIC_KEY="your-supabase-publishable-or-anon-key"
 ```
 
-Update `SUPABASE_URL` and `SUPABASE_PUBLIC_KEY` in `src/supabaseClient.js` to point to your own Supabase project (never place a `service_role` key in client code).
+Update the project URL in `src/supabaseClient.js` to point to your own Supabase project.
 
 > Optional legacy Drizzle variables (`SQL_HOST`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, `SQL_ADMIN_USER`, `SQL_ADMIN_PASSWORD`) are only needed if running `src/db/drizzle.config.ts`.
 
